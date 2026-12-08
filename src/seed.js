@@ -1,8 +1,8 @@
 const db = require('./db');
 const { hashPassword } = require('./auth');
+const { getDemoPassword } = require('./demo-password');
 const { slugify } = require('./util');
 
-const PASSWORD = 'demo1234';
 
 const teachers = [
   {
@@ -526,9 +526,25 @@ function clear() {
   `);
 }
 
+function updateDemoPasswords(password) {
+  const passwordHash = hashPassword(password);
+  const update = db.prepare(
+    'UPDATE users SET password_hash = ? WHERE email = ? AND role = ?'
+  );
+  const run = db.transaction(() => {
+    for (const teacher of teachers) update.run(passwordHash, teacher.email, 'teacher');
+    for (const student of students) update.run(passwordHash, student.email, 'student');
+  });
+  run();
+}
+
 function seed({ force = false } = {}) {
+  const demoPassword = getDemoPassword();
   const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
-  if (userCount > 0 && !force) return false;
+  if (userCount > 0 && !force) {
+    updateDemoPasswords(demoPassword);
+    return false;
+  }
 
   const run = db.transaction(() => {
     if (force) clear();
@@ -537,7 +553,7 @@ function seed({ force = false } = {}) {
       INSERT INTO users (name, email, password_hash, role, title, bio, avatar_color)
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `);
-    const passwordHash = hashPassword(PASSWORD);
+    const passwordHash = hashPassword(demoPassword);
 
     const teacherIds = new Map();
     for (const teacher of teachers) {
@@ -622,4 +638,4 @@ if (require.main === module) {
     : 'Өгөгдөл аль хэдийн байна. Дахин оруулахыг хүсвэл: npm run seed');
 }
 
-module.exports = { seed, PASSWORD };
+module.exports = { seed };

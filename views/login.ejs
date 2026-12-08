@@ -37,22 +37,23 @@
         <button class="btn btn-primary btn-block btn-lg" type="submit">Нэвтрэх</button>
       </form>
 
+      <% if (demoLoginEnabled) { %>
       <div class="demo-box">
         <div class="demo-head">
           <span class="demo-title">Демо бүртгэл</span>
-          <span class="demo-pass">нууц үг: demo1234</span>
         </div>
         <div class="demo-actions">
-          <button type="button" class="demo-btn" data-demo-email="nomin@bilig.mn">
+          <button type="button" class="demo-btn" data-demo-email="nomin@bilig.mn" data-demo-password="<%= demoPassword %>">
             <span class="avatar avatar-xs" style="--avatar-color: #7c3aed">АН</span>
             <span><strong>Сурагч</strong><small>nomin@bilig.mn</small></span>
           </button>
-          <button type="button" class="demo-btn" data-demo-email="sarantuya@bilig.mn">
+          <button type="button" class="demo-btn" data-demo-email="sarantuya@bilig.mn" data-demo-password="<%= demoPassword %>">
             <span class="avatar avatar-xs" style="--avatar-color: #4f46e5">БС</span>
             <span><strong>Багш</strong><small>sarantuya@bilig.mn</small></span>
           </button>
         </div>
       </div>
+      <% } %>
 
       <p class="auth-switch">Бүртгэлгүй юу? <a href="/register">Бүртгүүлэх</a></p>
     </div>

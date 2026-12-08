@@ -9,7 +9,7 @@
       const email = form.querySelector('input[name="email"]');
       const password = form.querySelector('input[name="password"]');
       if (email) email.value = button.dataset.demoEmail;
-      if (password) password.value = 'demo1234';
+      if (password) password.value = button.dataset.demoPassword;
       if (password) password.focus();
     });
   });

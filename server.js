@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const { attachUser } = require('./src/auth');
 const { seed } = require('./src/seed');
+const { getDemoPassword } = require('./src/demo-password');
 const util = require('./src/util');
 
 const app = express();
@@ -47,6 +48,8 @@ app.use((req, res, next) => {
   res.locals.query = req.query;
   res.locals.flash = typeof req.query.msg === 'string' ? FLASH[req.query.msg] || null : null;
   res.locals.h = util;
+  res.locals.demoLoginEnabled = process.env.NODE_ENV !== 'production';
+  res.locals.demoPassword = res.locals.demoLoginEnabled ? getDemoPassword() : null;
   next();
 });
 
