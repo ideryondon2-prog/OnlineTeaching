@@ -1,0 +1,127 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-compact">
+  <div class="container page-head-row">
+    <div>
+      <span class="eyebrow">Сурагчийн самбар</span>
+      <h1>Сайн байна уу, <%= user.name %></h1>
+      <p class="page-sub">Үргэлжлүүлэх хичээлээ сонгоод, явцаа хянаарай.</p>
+    </div>
+    <a class="btn btn-primary" href="/courses">Шинэ сургалт хайх</a>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="stat-grid">
+      <article class="stat-card">
+        <span class="stat-icon icon-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        </span>
+        <div><strong><%= stats.activeCourses %></strong><span>Идэвхтэй сургалт</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+        </span>
+        <div><strong><%= stats.completedLessons %></strong><span>Дуусгасан хичээл</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+        </span>
+        <div><strong><%= stats.averageProgress %>%</strong><span>Дундаж явц</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <div><strong><%= stats.averageGrade === null ? '—' : stats.averageGrade %></strong><span>Дундаж дүн</span></div>
+      </article>
+    </div>
+
+    <% if (enrollments.length) { const current = enrollments[0]; %>
+      <section class="dashboard-resume" aria-label="Үргэлжлүүлэн суралцах">
+        <div class="dashboard-resume-copy">
+          <span class="eyebrow">Үргэлжлүүлэн суралцах</span>
+          <h2><%= current.title %></h2>
+          <p><%= current.teacher_name %> &middot; <%= current.completed_lessons %>/<%= current.total_lessons %> хичээл</p>
+          <div class="resume-progress">
+            <div class="progress"><span style="width: <%= current.percent %>%"></span></div>
+            <span><%= current.percent %>%</span>
+          </div>
+        </div>
+        <a class="btn btn-light" href="/learn/<%= current.slug %>">
+          <%= current.percent === 100 ? 'Дахин үзэх' : current.percent > 0 ? 'Үргэлжлүүлэх' : 'Эхлэх' %>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </section>
+    <% } %>
+
+    <div class="section-head section-head-sm">
+      <div><h2>Миний сургалтууд</h2></div>
+      <a class="link-arrow" href="/grades">Дүнгээ харах <span aria-hidden="true">→</span></a>
+    </div>
+
+    <% if (enrollments.length) { %>
+      <div class="learning-list">
+        <% enrollments.forEach((item) => { %>
+          <article class="learning-card">
+            <div class="learning-cover cover-<%= item.cover %>">
+              <span class="learning-cover-label"><%= item.level %></span>
+            </div>
+            <div class="learning-body">
+              <div class="learning-top">
+                <h3><a href="/learn/<%= item.slug %>"><%= item.title %></a></h3>
+                <% if (item.score !== null && item.score !== undefined) { %>
+                  <span class="score-chip"><%= item.score %> дүн</span>
+                <% } else { %>
+                  <span class="pill">Дүн ороогүй</span>
+                <% } %>
+              </div>
+              <p class="muted learning-sub"><%= item.teacher_name %> · <%= item.total_lessons %> хичээл · <%= item.hours %> цаг</p>
+              <div class="learning-progress">
+                <div class="progress"><span style="width: <%= item.percent %>%"></span></div>
+                <div class="progress-meta">
+                  <span><%= item.completed_lessons %>/<%= item.total_lessons %> хичээл дууссан</span>
+                  <strong><%= item.percent %>%</strong>
+                </div>
+              </div>
+            </div>
+            <div class="learning-actions">
+              <a class="btn btn-primary btn-sm" href="/learn/<%= item.slug %>">
+                <%= item.percent === 100 ? 'Дахин үзэх' : item.percent > 0 ? 'Үргэлжлүүлэх' : 'Эхлэх' %>
+              </a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        </span>
+        <h2>Одоогоор сургалтад бүртгээгүй байна</h2>
+        <p>Каталогаас өөрт тохирох сургалтаа сонгоод суралцаж эхлээрэй.</p>
+        <a class="btn btn-primary" href="/courses">Сургалт үзэх</a>
+      </div>
+    <% } %>
+
+    <% if (recommended.length) { %>
+      <div class="section-head section-head-sm">
+        <div>
+          <span class="eyebrow">Танд санал болгож байна</span>
+          <h2>Шинэ сургалтууд</h2>
+        </div>
+        <a class="link-arrow" href="/courses">Бүгдийг үзэх <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="course-grid">
+        <% recommended.forEach((course) => { %>
+          <%- include('../partials/course-card', { course }) %>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

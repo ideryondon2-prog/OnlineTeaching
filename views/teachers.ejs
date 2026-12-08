@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Багш нар</span>
+    <h1>Сургалтын багш нар</h1>
+    <p class="page-sub">Багш бүрийн туршлага, чиглэлтэй танилцаж, өөрт тохирох багшаа сонгоорой.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="teacher-grid teacher-grid-wide">
+      <% teachers.forEach((teacher) => { %>
+        <a class="teacher-card teacher-card-wide" href="/teachers/<%= teacher.id %>">
+          <span class="avatar avatar-lg" style="--avatar-color: <%= teacher.avatar_color %>"><%= h.initials(teacher.name) %></span>
+          <div class="teacher-body">
+            <h3><%= teacher.name %></h3>
+            <p class="teacher-title"><%= teacher.title %></p>
+            <p class="teacher-bio"><%= teacher.bio %></p>
+            <div class="teacher-meta">
+              <span><strong><%= teacher.course_count %></strong> сургалт</span>
+              <span><strong><%= teacher.lesson_count %></strong> хичээл</span>
+              <span><strong><%= teacher.student_count %></strong> сурагч</span>
+            </div>
+          </div>
+          <span class="teacher-arrow" aria-hidden="true">→</span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

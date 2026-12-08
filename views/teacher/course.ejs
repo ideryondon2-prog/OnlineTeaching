@@ -1,0 +1,186 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-compact">
+  <div class="container">
+    <a class="back-link back-link-dark" href="/teacher">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Багшийн самбар
+    </a>
+    <div class="page-head-row">
+      <div>
+        <div class="title-row">
+          <h1><%= course.title %></h1>
+          <span class="pill <%= course.published ? 'pill-green' : 'pill-amber' %>"><%= course.published ? 'Нийтлэгдсэн' : 'Ноорог' %></span>
+        </div>
+        <p class="page-sub"><%= course.summary %></p>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn-outline" href="/teacher/courses/<%= course.id %>/edit">Засах</a>
+        <form method="post" action="/teacher/courses/<%= course.id %>/publish">
+          <button class="btn btn-soft" type="submit"><%= course.published ? 'Ноорог болгох' : 'Нийтлэх' %></button>
+        </form>
+        <form method="post" action="/teacher/courses/<%= course.id %>/delete" data-confirm="«<%= course.title %>» сургалтыг бүрэн устгах уу? Хичээл, сурагчдын бүртгэл хамт устана.">
+          <button class="btn btn-danger" type="submit">Устгах</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="stat-grid stat-grid-4">
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= stats.studentCount %></strong><span>Бүртгэлтэй сурагч</span></div>
+      </article>
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= stats.averageProgress %>%</strong><span>Дундаж явц</span></div>
+      </article>
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= gradedCount %></strong><span>Дүн орсон</span></div>
+      </article>
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= courseAverageGrade === null ? '—' : courseAverageGrade %></strong><span>Дундаж дүн</span></div>
+      </article>
+    </div>
+
+    <div class="manage-layout">
+      <div class="panel" id="lessons">
+        <div class="panel-head">
+          <div>
+            <h2>Хичээлүүд</h2>
+            <p class="muted"><%= lessons.length %> хичээл · дарааллаар нь харагдана</p>
+          </div>
+        </div>
+
+        <% if (lessons.length) { %>
+          <ol class="manage-lessons">
+            <% lessons.forEach((lesson) => { %>
+              <li>
+                <span class="lesson-index"><%= lesson.position %></span>
+                <div class="manage-lesson-body">
+                  <strong><%= lesson.title %></strong>
+                  <% if (lesson.summary) { %><span><%= lesson.summary %></span><% } %>
+                </div>
+                <span class="muted lesson-time"><%= lesson.duration_min %> мин</span>
+                <form method="post" action="/teacher/lessons/<%= lesson.id %>/delete" data-confirm="«<%= lesson.title %>» хичээлийг устгах уу?">
+                  <button class="icon-btn" type="submit" aria-label="Хичээл устгах" title="Устгах">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+                  </button>
+                </form>
+              </li>
+            <% }) %>
+          </ol>
+        <% } else { %>
+          <p class="muted">Хичээл нэмээгүй байна. Доорх хэсгээс эхний хичээлээ нэмээрэй.</p>
+        <% } %>
+
+        <details class="add-lesson" <%= query.err === 'lesson-title' ? 'open' : '' %>>
+          <summary>
+            <span>+ Шинэ хичээл нэмэх</span>
+          </summary>
+          <form method="post" action="/teacher/courses/<%= course.id %>/lessons" class="stack">
+            <% if (query.err === 'lesson-title') { %>
+              <div class="alert alert-error" role="alert"><span>Хичээлийн нэр хамгийн багадаа 3 тэмдэгт байх ёстой.</span></div>
+            <% } %>
+            <div class="form-grid">
+              <label class="field">
+                <span>Хичээлийн нэр</span>
+                <input type="text" name="title" required minlength="3" maxlength="120" placeholder="Жишээ: Хувьсагч ба өгөгдлийн төрөл">
+              </label>
+              <label class="field">
+                <span>Үргэлжлэх хугацаа (мин)</span>
+                <input type="number" name="duration_min" value="20" min="1" max="600" required>
+              </label>
+            </div>
+            <label class="field">
+              <span>Товч тайлбар</span>
+              <input type="text" name="summary" maxlength="240" placeholder="Хичээлээр юу үзэхийг нэг өгүүлбэрээр">
+            </label>
+            <label class="field">
+              <span>Хичээлийн агуулга</span>
+              <textarea name="content" rows="7" maxlength="12000" placeholder="## Гарчиг&#10;Тайлбар текст...&#10;&#10;- Жагсаалтын мөр"></textarea>
+              <small class="hint">## гарчиг, - жагсаалт, **тодруулга**, ``` код ``` ашиглаж болно.</small>
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Хичээл нэмэх</button>
+            </div>
+          </form>
+        </details>
+      </div>
+
+      <aside class="panel course-info-panel">
+        <div class="course-info-cover cover-<%= course.cover %>">
+          <span class="pill pill-light"><%= course.category %></span>
+          <h3><%= course.title %></h3>
+        </div>
+        <dl class="info-list">
+          <div><dt>Түвшин</dt><dd><%= course.level %></dd></div>
+          <div><dt>Нийт цаг</dt><dd><%= course.hours %> цаг</dd></div>
+          <div><dt>Үнэ</dt><dd><%= h.formatPrice(course.price) %></dd></div>
+          <div><dt>Хичээл</dt><dd><%= lessons.length %></dd></div>
+          <div><dt>Үүссэн</dt><dd><%= h.formatDate(course.created_at) %></dd></div>
+        </dl>
+        <a class="btn btn-outline btn-block" href="/courses/<%= course.slug %>" target="_blank" rel="noopener">Нийтэд харагдах байдал</a>
+      </aside>
+    </div>
+
+    <div class="panel" id="students">
+      <div class="panel-head">
+        <div>
+          <h2>Сурагчдын явц</h2>
+          <p class="muted">Хичээлийн гүйцэтгэл, дүнг шалгаад дүн оруулаарай.</p>
+        </div>
+      </div>
+
+      <% if (students.length) { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Сурагч</th>
+                <th>Бүртгүүлсэн</th>
+                <th>Явц</th>
+                <th>Дүн</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% students.forEach((student) => { %>
+                <tr>
+                  <td>
+                    <span class="person-cell">
+                      <span class="avatar avatar-sm" style="--avatar-color: <%= student.avatar_color %>"><%= h.initials(student.name) %></span>
+                      <span><strong><%= student.name %></strong><small><%= student.email %></small></span>
+                    </span>
+                  </td>
+                  <td class="muted"><%= h.formatDate(student.enrolled_at) %></td>
+                  <td class="cell-progress">
+                    <div class="progress progress-sm"><span style="width: <%= student.percent %>%"></span></div>
+                    <small><%= student.completed %>/<%= student.total %> · <%= student.percent %>%</small>
+                  </td>
+                  <td>
+                    <% if (student.pending) { %>
+                      <span class="pill pill-amber">Хүлээж байна</span>
+                    <% } else { %>
+                      <span class="score-chip <%= student.score >= 85 ? 'is-high' : '' %>"><%= student.score %></span>
+                    <% } %>
+                  </td>
+                  <td class="cell-action">
+                    <a class="btn btn-outline btn-sm" href="/teacher/courses/<%= course.id %>/students/<%= student.student_id %>">
+                      <%= student.pending ? 'Дүн оруулах' : 'Дэлгэрэнгүй' %>
+                    </a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="muted">Энэ сургалтад одоогоор сурагч бүртгүүлээгүй байна.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

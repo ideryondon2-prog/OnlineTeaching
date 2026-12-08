@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Билиг — багш, сурагчийг холбосон онлайн сургалтын платформ.">
+  <title>Билиг — Онлайн сургалт</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --line: #e7ebf3;
+      --surface: #fff;
+      --bg: #f7f8fc;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { color: var(--ink); font-size: 1.35rem; font-weight: 800; }
+    .brand span { color: var(--primary); }
+    nav { display: flex; gap: 26px; color: #475569; font-weight: 600; }
+    nav a:hover, .footer a:hover { color: var(--primary); }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 18px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform .15s, background .15s;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { color: #fff; background: var(--primary); }
+    .button-primary:hover { background: #4338ca; }
+    .button-light { color: var(--primary); background: #fff; }
+    .button-outline { border-color: var(--line); background: #fff; }
+    .hero {
+      padding: 84px 0 74px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 86% 30%, #e1e5ff 0, transparent 34%),
+        linear-gradient(135deg, #fff 20%, #f6f7ff 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin: 12px 0 18px; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.12; letter-spacing: -.045em; }
+    h1 span { color: var(--primary); }
+    .lead { max-width: 590px; margin-bottom: 28px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 36px; margin: 36px 0 0; }
+    .stats div { display: grid; }
+    .stats dt { color: var(--muted); font-size: .9rem; }
+    .stats dd { margin: 0; color: var(--ink); font-size: 1.35rem; font-weight: 800; }
+    .art {
+      position: relative;
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+    }
+    .course-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 390px);
+      padding: 14px;
+      border: 1px solid rgba(231, 235, 243, .9);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 30px 70px -35px rgba(37, 46, 86, .4);
+      transform: rotate(2deg);
+    }
+    .cover {
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #4338ca, #818cf8);
+      font-size: 3.4rem;
+    }
+    .course-info { padding: 16px 5px 5px; }
+    .course-info small { color: var(--primary); font-weight: 700; }
+    .course-info h2 { margin: 5px 0 10px; font-size: 1.2rem; }
+    .course-info p { margin: 0; color: var(--muted); }
+    .bubble {
+      position: absolute;
+      right: -2px;
+      bottom: 8px;
+      z-index: 1;
+      padding: 15px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 15px 40px -25px rgba(37, 46, 86, .4);
+      font-weight: 700;
+    }
+    .section { padding: 72px 0; }
+    .section-alt { background: #fff; border-block: 1px solid var(--line); }
+    .section-heading { max-width: 650px; margin-bottom: 30px; }
+    h2 { margin-bottom: 10px; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; }
+    .section-heading p, .step p, .footer p { color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .step-number { color: var(--primary); font-weight: 800; letter-spacing: .1em; }
+    .step h3 { margin: 14px 0 8px; font-size: 1.1rem; }
+    .step p { margin-bottom: 0; }
+    .cta {
+      padding: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(115deg, #4338ca, #6366f1);
+    }
+    .cta h2 { margin: 0 0 8px; }
+    .cta p { margin: 0; color: #e0e7ff; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer { padding: 34px 0; color: #475569; background: #fff; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer p { margin: 8px 0 0; }
+
+    @media (max-width: 760px) {
+      .header-inner { min-height: 64px; flex-wrap: wrap; padding: 12px 0; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 18px; font-size: .92rem; }
+      .actions .button-outline { display: none; }
+      .hero { padding: 58px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .art { min-height: 290px; }
+      .steps { grid-template-columns: 1fr; }
+      .cta, .footer-inner { align-items: flex-start; flex-direction: column; }
+      .cta { padding: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Билиг нүүр хуудас">Билиг<span>.</span></a>
+      <nav aria-label="Үндсэн цэс">
+        <a href="#how">Хэрхэн ажилладаг вэ?</a>
+        <a href="#about">Тухай</a>
+      </nav>
+      <div class="actions">
+        <a class="button button-outline" href="http://localhost:3000/login">Нэвтрэх</a>
+        <a class="button button-primary" href="http://localhost:3000/register">Бүртгүүлэх</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Онлайн сургалтын платформ</span>
+          <h1>Мэдлэгээ өсгөж,<br><span>шинэ ур чадвар</span> эзэмшээрэй</h1>
+          <p class="lead">Туршлагатай багш нараас суралцаж, хичээлийн явцаа хянаж, дүнгээ нэг дороос хараарай. Бүртгүүлэхэд хялбар, суралцахад цэвэрхэн.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="http://localhost:3000/courses">Сургалт үзэх</a>
+            <a class="button button-outline" href="http://localhost:3000/teachers">Багштай танилцах</a>
+          </div>
+          <dl class="stats">
+            <div><dt>Суралцах</dt><dd>Өөрийн хурдаар</dd></div>
+            <div><dt>Хянах</dt><dd>Явц, дүнгээ</dd></div>
+            <div><dt>Холбогдох</dt><dd>Багш нартай</dd></div>
+          </dl>
+        </div>
+        <div class="art" aria-label="Онлайн хичээлийн жишээ">
+          <article class="course-card">
+            <div class="cover" aria-hidden="true">▶</div>
+            <div class="course-info">
+              <small>ОНЛАЙН СУРГАЛТ</small>
+              <h2>Шинэ мэдлэг, шинэ боломж</h2>
+              <p>Өөрт тохирсон хичээлээ сонгон суралцаарай.</p>
+            </div>
+          </article>
+          <div class="bubble">✓ Хичээлийн явцаа хянаарай</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Энгийн урсгал</span>
+          <h2>Хэрхэн ажилладаг вэ?</h2>
+          <p>Сургалтаа сонгоод, бүртгүүлж, ахицаа нэг дороос хянаарай.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <h3>Сургалтаа сонго</h3>
+            <p>Чиглэл, түвшин, үнээр шүүж өөрт тохирох сургалтыг олоорой.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <h3>Бүртгүүлж эхэл</h3>
+            <p>Сурагчаар бүртгүүлэн сургалтад нэгдэж, хичээлээ үзээрэй.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <h3>Явц, дүнгээ хар</h3>
+            <p>Хичээлийн явцаа хянаж, дүнгээ нэг дороос хараарай.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Өнөөдрөөс суралцаж эхэл</h2>
+            <p>Сурагч эсвэл багш — бүртгүүлээд Билиг платформыг ашиглаарай.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-light" href="http://localhost:3000/register">Бүртгүүлэх</a>
+            <a class="button button-outline" href="http://localhost:3000/courses">Сургалтууд</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="#">Билиг<span>.</span></a><p>Багш, сурагчийг холбосон онлайн сургалтын платформ.</p></div>
+      <span>© 2026 Билиг. Бүх эрх хамгаалагдсан.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-compact">
+  <div class="container page-head-row">
+    <div>
+      <span class="eyebrow">Сурагчийн самбар</span>
+      <h1>Миний дүн</h1>
+      <p class="page-sub">Бүртгэлтэй сургалт бүрийн дүн, багшийн үнэлгээг эндээс харна.</p>
+    </div>
+    <a class="btn btn-outline" href="/dashboard">Миний сургалт</a>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="grade-summary">
+      <div class="score-ring score-ring-lg" style="--score: <%= average === null ? 0 : average %>; --ring: <%= average === null ? '#cbd5e1' : average >= 85 ? '#0f9d76' : average >= 70 ? '#4f46e5' : '#f59e0b' %>">
+        <span><%= average === null ? '—' : average %></span>
+      </div>
+      <div class="grade-summary-copy">
+        <span class="eyebrow">Ерөнхий үзүүлэлт</span>
+        <h2>Дундаж дүн</h2>
+        <p><%= gradedCount %> сургалтад дүн орсон байна. Багш дүн оруулахад энэ хэсэгт автоматаар нэмэгдэнэ.</p>
+      </div>
+      <div class="grade-summary-stats">
+        <div><strong><%= grades.length %></strong><span>Бүртгэлтэй сургалт</span></div>
+        <div><strong><%= gradedCount %></strong><span>Дүн орсон</span></div>
+      </div>
+    </div>
+
+    <% if (grades.length) { %>
+      <div class="grade-list">
+        <% grades.forEach((item) => { %>
+          <article class="grade-card <%= item.score === null ? 'is-pending' : '' %>">
+            <% if (item.score !== null) { %>
+              <div class="score-ring" style="--score: <%= item.score %>; --ring: <%= item.score >= 85 ? '#0f9d76' : item.score >= 70 ? '#4f46e5' : '#f59e0b' %>">
+                <span><%= item.score %></span>
+              </div>
+            <% } else { %>
+              <div class="score-ring score-ring-pending"><span>—</span></div>
+            <% } %>
+            <div class="grade-card-body">
+              <div class="grade-card-top">
+                <div>
+                  <h3><a href="/courses/<%= item.slug %>"><%= item.title %></a></h3>
+                  <p class="muted"><%= item.teacher_name %> · <%= item.level %> түвшин</p>
+                </div>
+                <% if (item.score !== null) { %>
+                  <span class="pill pill-green"><%= item.score >= 85 ? 'Онцгой' : item.score >= 70 ? 'Сайн' : 'Хангалттай' %></span>
+                <% } else { %>
+                  <span class="pill pill-amber">Хүлээгдэж байна</span>
+                <% } %>
+              </div>
+
+              <% if (item.feedback) { %>
+                <blockquote class="grade-feedback"><%= item.feedback %></blockquote>
+              <% } else if (item.score !== null) { %>
+                <p class="muted">Багш тайлбар үлдээгээгүй байна.</p>
+              <% } else { %>
+                <p class="muted">Багш дүн оруулаагүй байна. Хичээлээ үргэлжлүүлээрэй.</p>
+              <% } %>
+
+              <div class="grade-card-foot">
+                <div class="grade-progress">
+                  <div class="progress"><span style="width: <%= item.percent %>%"></span></div>
+                  <span><%= item.completed_lessons %>/<%= item.total_lessons %> хичээл</span>
+                </div>
+                <div class="grade-card-actions">
+                  <% if (item.graded_at) { %><span class="muted small"><%= h.formatDate(item.graded_at) %></span><% } %>
+                  <a class="btn btn-outline btn-sm" href="/learn/<%= item.slug %>">Сургалт үзэх</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h2>Дүнгийн мэдээлэл байхгүй</h2>
+        <p>Сургалтад бүртгүүлж, хичээлээ дуусгасны дараа багш дүн оруулна.</p>
+        <a class="btn btn-primary" href="/courses">Сургалт үзэх</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

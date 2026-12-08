@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Каталог</span>
+    <h1>Сургалтууд</h1>
+    <p class="page-sub">Чиглэл, түвшин, хайлтаар өөрт тохирох сургалтаа сонгоорой.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <form class="filter-bar catalog-filters" method="get" action="/courses">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" name="q" value="<%= filters.q %>" placeholder="Сургалт, багш хайх..." aria-label="Сургалт, багш хайх">
+      </label>
+      <label class="filter-control">
+        <span>Түвшин</span>
+        <select name="level">
+          <option value="">Бүх түвшин</option>
+          <% levels.forEach((level) => { %>
+            <option value="<%= level %>" <%= filters.level === level ? 'selected' : '' %>><%= level %></option>
+          <% }) %>
+        </select>
+      </label>
+      <% if (categories.length) { %>
+        <label class="filter-control">
+          <span>Чиглэл</span>
+          <select name="category">
+            <option value="">Бүх чиглэл</option>
+            <% categories.forEach((category) => { %>
+              <option value="<%= category %>" <%= filters.category === category ? 'selected' : '' %>><%= category %></option>
+            <% }) %>
+          </select>
+        </label>
+      <% } %>
+      <button class="btn btn-primary" type="submit">Хайх</button>
+    </form>
+
+    <div class="results-head">
+      <span><%= courses.length %> сургалт олдлоо</span>
+      <% if (filters.q || filters.level || filters.category) { %>
+        <a class="link-muted" href="/courses">Шүүлтийг цэвэрлэх</a>
+      <% } %>
+    </div>
+
+    <% if (courses.length) { %>
+      <div class="course-grid">
+        <% courses.forEach((course) => { %>
+          <%- include('partials/course-card', { course }) %>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <h2>Илэрц олдсонгүй</h2>
+        <p>Өөр түлхүүр үг эсвэл шүүлт ашиглаад дахин хайж үзээрэй.</p>
+        <a class="btn btn-outline" href="/courses">Бүх сургалт</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,109 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-compact">
+  <div class="container">
+    <a class="back-link back-link-dark" href="/teacher/courses/<%= course.id %>#students">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <%= course.title %>
+    </a>
+    <div class="student-head">
+      <span class="avatar avatar-xl" style="--avatar-color: <%= student.avatar_color %>"><%= h.initials(student.name) %></span>
+      <div>
+        <span class="eyebrow">Сурагчийн явц</span>
+        <h1><%= student.name %></h1>
+        <p class="page-sub"><%= student.email %> · <%= h.formatDate(student.enrolled_at) %>-нд бүртгүүлсэн</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="stat-grid stat-grid-4">
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= percent %>%</strong><span>Явц</span></div>
+      </article>
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= completedCount %>/<%= lessons.length %></strong><span>Дуусгасан хичээл</span></div>
+      </article>
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= grade ? grade.score : '—' %></strong><span>Одоогийн дүн</span></div>
+      </article>
+      <article class="stat-card stat-card-sm">
+        <div><strong><%= grade ? h.formatDate(grade.graded_at) : '—' %></strong><span>Дүн оруулсан</span></div>
+      </article>
+    </div>
+
+    <div class="manage-layout">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Хичээлийн гүйцэтгэл</h2>
+            <p class="muted"><%= completedCount %>/<%= lessons.length %> хичээл дууссан</p>
+          </div>
+        </div>
+
+        <div class="progress"><span style="width: <%= percent %>%"></span></div>
+
+        <ol class="manage-lessons student-lessons">
+          <% lessons.forEach((lesson) => { %>
+            <li>
+              <span class="lesson-index <%= lesson.completed_at ? 'is-done' : '' %>">
+                <% if (lesson.completed_at) { %>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                <% } else { %>
+                  <%= lesson.position %>
+                <% } %>
+              </span>
+              <div class="manage-lesson-body">
+                <strong><%= lesson.title %></strong>
+                <span>
+                  <% if (lesson.completed_at) { %>
+                    Дууссан · <%= h.formatDate(lesson.completed_at) %>
+                  <% } else { %>
+                    Хараахан үзээгүй
+                  <% } %>
+                </span>
+              </div>
+              <span class="muted lesson-time"><%= lesson.duration_min %> мин</span>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+
+      <aside class="panel grade-form-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Дүн оруулах</h2>
+            <p class="muted">0-100 хооронд оноо өгч, тайлбар үлдээнэ.</p>
+          </div>
+        </div>
+
+        <% if (error) { %>
+          <div class="alert alert-error" role="alert"><span><%= error %></span></div>
+        <% } %>
+
+        <form method="post" action="/teacher/courses/<%= course.id %>/students/<%= student.id %>/grade" class="stack">
+          <label class="field">
+            <span>Оноо (0-100)</span>
+            <input type="number" name="score" value="<%= grade ? grade.score : '' %>" min="0" max="100" step="1" required placeholder="85">
+          </label>
+          <label class="field">
+            <span>Тайлбар / үнэлгээ</span>
+            <textarea name="feedback" rows="5" maxlength="1000" placeholder="Сурагчийн гүйцэтгэлийн талаар товч бичнэ үү..."><%= grade ? grade.feedback : '' %></textarea>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit"><%= grade ? 'Дүн шинэчлэх' : 'Дүн хадгалах' %></button>
+          <% if (grade) { %>
+            <p class="muted small">Сүүлд шинэчилсэн: <%= h.formatDate(grade.graded_at) %></p>
+          <% } %>
+        </form>
+
+        <% if (grade && grade.feedback) { %>
+          <blockquote class="grade-feedback"><%= grade.feedback %></blockquote>
+        <% } %>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

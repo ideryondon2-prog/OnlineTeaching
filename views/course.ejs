@@ -1,0 +1,182 @@
+<%- include('partials/header') %>
+
+<section class="course-hero-band cover-<%= course.cover %>">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Байршил">
+      <a href="/courses">Сургалтууд</a>
+      <span aria-hidden="true">/</span>
+      <span><%= course.category %></span>
+    </nav>
+    <div class="course-hero-inner">
+      <div class="course-hero-copy">
+        <div class="course-meta">
+          <span class="pill pill-light"><%= course.category %></span>
+          <span class="pill pill-light"><%= course.level %></span>
+        </div>
+        <h1><%= course.title %></h1>
+        <p class="course-hero-summary"><%= course.summary %></p>
+        <div class="course-hero-meta">
+          <a class="teacher-line teacher-line-light" href="/teachers/<%= teacher.id %>">
+            <span class="avatar avatar-sm" style="--avatar-color: <%= teacher.avatar_color %>"><%= h.initials(teacher.name) %></span>
+            <span><%= teacher.name %></span>
+          </a>
+          <span class="meta-sep"></span>
+          <span><%= lessons.length %> хичээл</span>
+          <span class="meta-sep"></span>
+          <span><%= totalMinutes %> мин</span>
+          <span class="meta-sep"></span>
+          <span><%= course.student_count %> сурагч</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container detail-grid">
+    <div class="detail-main">
+      <article class="panel">
+        <h2>Сургалтын тухай</h2>
+        <div class="prose">
+          <%- h.renderContent(course.description) %>
+        </div>
+      </article>
+
+      <article class="panel" id="syllabus">
+        <div class="panel-head">
+          <div>
+            <h2>Хичээлийн хөтөлбөр</h2>
+            <p class="muted"><%= lessons.length %> хичээл · нийт <%= totalMinutes %> минут</p>
+          </div>
+        </div>
+
+        <% if (!lessons.length) { %>
+          <p class="muted">Хичээл удахгүй нэмэгдэнэ.</p>
+        <% } else { %>
+          <ol class="syllabus">
+            <% lessons.forEach((lesson, index) => { %>
+              <li class="syllabus-item <%= enrollment ? 'is-open' : '' %>">
+                <% if (enrollment) { %>
+                  <a class="syllabus-link" href="/learn/<%= course.slug %>/lessons/<%= lesson.id %>">
+                <% } else { %>
+                  <div class="syllabus-link syllabus-link-static">
+                <% } %>
+                  <span class="lesson-index <%= completedIds.has(lesson.id) ? 'is-done' : '' %>">
+                    <% if (completedIds.has(lesson.id)) { %>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                    <% } else { %>
+                      <%= index + 1 %>
+                    <% } %>
+                  </span>
+                  <span class="lesson-info">
+                    <strong><%= lesson.title %></strong>
+                    <% if (lesson.summary) { %><span><%= lesson.summary %></span><% } %>
+                  </span>
+                  <span class="lesson-duration">
+                    <%= lesson.duration_min %> мин
+                    <% if (!enrollment) { %>
+                      <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <% } %>
+                  </span>
+                <% if (enrollment) { %></a><% } else { %></div><% } %>
+              </li>
+            <% }) %>
+          </ol>
+          <% if (!enrollment) { %>
+            <p class="syllabus-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              Хичээлийн агуулга нь сургалтад бүртгүүлсний дараа нээгдэнэ.
+            </p>
+          <% } %>
+        <% } %>
+      </article>
+
+      <article class="panel teacher-panel">
+        <div class="teacher-profile-row">
+          <span class="avatar avatar-lg" style="--avatar-color: <%= teacher.avatar_color %>"><%= h.initials(teacher.name) %></span>
+          <div class="teacher-profile-copy">
+            <span class="eyebrow">Багш</span>
+            <h3><%= teacher.name %></h3>
+            <p class="teacher-title"><%= teacher.title %></p>
+            <p><%= teacher.bio %></p>
+            <div class="teacher-meta">
+              <span><strong><%= teacher.course_count %></strong> сургалт</span>
+              <span><strong><%= teacher.student_count %></strong> сурагч</span>
+              <a class="link-arrow" href="/teachers/<%= teacher.id %>">Профайл <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <% if (grade) { %>
+        <article class="panel grade-panel">
+          <div class="grade-panel-row">
+            <div class="score-ring" style="--score: <%= grade.score %>; --ring: <%= grade.score >= 85 ? '#0f9d76' : grade.score >= 70 ? '#4f46e5' : '#f59e0b' %>">
+              <span><%= grade.score %></span>
+            </div>
+            <div>
+              <span class="eyebrow">Миний дүн</span>
+              <h3><%= grade.feedback ? 'Багшийн үнэлгээ' : 'Дүн оруулсан' %></h3>
+              <p><%= grade.feedback || 'Багш дүн оруулсан байна.' %></p>
+              <p class="muted small">Огноо: <%= h.formatDate(grade.graded_at) %></p>
+            </div>
+          </div>
+        </article>
+      <% } %>
+    </div>
+
+    <aside class="detail-aside">
+      <div class="purchase-card">
+        <div class="purchase-price <%= course.price === 0 ? 'is-free' : '' %>"><%= h.formatPrice(course.price) %></div>
+        <p class="purchase-note"><%= course.price === 0 ? 'Бүрэн үнэгүй сургалт' : 'Нэг удаагийн төлбөр' %></p>
+
+        <% if (enrollment) { %>
+          <div class="purchase-progress">
+            <div class="progress"><span style="width: <%= h.progressPercent(completedIds.size, lessons.length) %>%"></span></div>
+            <div class="progress-meta">
+              <span><%= completedIds.size %>/<%= lessons.length %> хичээл</span>
+              <strong><%= h.progressPercent(completedIds.size, lessons.length) %>%</strong>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-block btn-lg" href="/learn/<%= course.slug %>">Үргэлжлүүлэх</a>
+          <p class="purchase-note muted small">Та энэ сургалтад бүртгэлтэй байна.</p>
+        <% } else if (!user) { %>
+          <a class="btn btn-primary btn-block btn-lg" href="/login?next=<%= encodeURIComponent('/courses/' + course.slug) %>">Нэвтэрч бүртгүүлэх</a>
+          <p class="purchase-note muted small">Бүртгүүлсний дараа хичээлүүд нээгдэнэ.</p>
+        <% } else if (user.role === 'student') { %>
+          <form method="post" action="/courses/<%= course.slug %>/enroll">
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Сургалтад бүртгүүлэх</button>
+          </form>
+          <p class="purchase-note muted small">Бүртгүүлснээр бүх хичээлд нэвтрэх боломжтой.</p>
+        <% } else { %>
+          <a class="btn btn-soft btn-block" href="/teacher/courses/<%= course.id %>/edit">Сургалтыг удирдах</a>
+          <p class="purchase-note muted small">Энэ бол таны сургалт юм.</p>
+        <% } %>
+
+        <ul class="includes">
+          <li><%= lessons.length %> видео хичээл</li>
+          <li>Хичээлийн явцын хяналт</li>
+          <li>Багшийн дүн, үнэлгээ</li>
+          <li>Асуулт, зөвлөмж авах боломж</li>
+        </ul>
+      </div>
+
+      <% if (otherCourses.length) { %>
+        <div class="aside-courses">
+          <h3 class="aside-title">Багшийн бусад сургалт</h3>
+          <% otherCourses.forEach((item) => { %>
+            <a class="mini-course" href="/courses/<%= item.slug %>">
+              <span class="mini-course-cover cover-<%= item.cover %>"></span>
+              <span class="mini-course-body">
+                <strong><%= item.title %></strong>
+                <span><%= item.lesson_count %> хичээл · <%= h.formatPrice(item.price) %></span>
+              </span>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

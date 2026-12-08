@@ -1,0 +1,92 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-compact">
+  <div class="container">
+    <a class="back-link back-link-dark" href="/teacher">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Багшийн самбар
+    </a>
+    <h1><%= title %></h1>
+    <p class="page-sub">Сургалтын мэдээллээ бөглөөд хадгалаарай. Хичээлүүдийг дараа нь удирдлагын хуудаснаас нэмнэ.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container container-narrow">
+    <% if (error) { %>
+      <div class="alert alert-error" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <form method="post" action="<%= formAction %>" class="panel form-panel">
+      <div class="form-section">
+        <h2>Үндсэн мэдээлэл</h2>
+        <label class="field">
+          <span>Сургалтын нэр</span>
+          <input type="text" name="title" value="<%= values.title %>" required minlength="3" maxlength="100" placeholder="Жишээ: Орчин үеийн JavaScript">
+        </label>
+        <label class="field">
+          <span>Товч тайлбар</span>
+          <input type="text" name="summary" value="<%= values.summary %>" required minlength="10" maxlength="200" placeholder="Нэг өгүүлбэрээр танилцуулна уу">
+        </label>
+        <label class="field">
+          <span>Дэлгэрэнгүй тайлбар</span>
+          <textarea name="description" rows="8" maxlength="4000" placeholder="Сургалтын зорилго, агуулга, хүлээгдэх үр дүнг бичнэ үү. ## гарчиг, - жагсаалт ашиглаж болно."><%= values.description %></textarea>
+          <small class="hint">## гарчиг, - жагсаалт, **тодруулга** зэрэг энгийн форматлалт дэмжигдэнэ.</small>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h2>Ангилал ба үнэ</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>Чиглэл</span>
+            <select name="category">
+              <% categories.forEach((category) => { %>
+                <option value="<%= category %>" <%= values.category === category ? 'selected' : '' %>><%= category %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label class="field">
+            <span>Түвшин</span>
+            <select name="level">
+              <% levels.forEach((level) => { %>
+                <option value="<%= level %>" <%= values.level === level ? 'selected' : '' %>><%= level %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label class="field">
+            <span>Нийт цаг</span>
+            <input type="number" name="hours" value="<%= values.hours %>" min="0" max="500" step="1" required>
+          </label>
+          <label class="field">
+            <span>Үнэ (₮)</span>
+            <input type="number" name="price" value="<%= values.price %>" min="0" max="10000000" step="1000" required>
+            <small class="hint">0 оруулбал үнэгүй сургалт болно.</small>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Хавтасны өнгө</h2>
+        <div class="cover-picker">
+          <% covers.forEach((cover) => { %>
+            <label class="cover-option">
+              <input type="radio" name="cover" value="<%= cover %>" <%= values.cover === cover ? 'checked' : '' %>>
+              <span class="cover-swatch cover-<%= cover %>"></span>
+            </label>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit"><%= submitLabel %></button>
+        <a class="btn btn-ghost" href="<%= cancelHref %>">Цуцлах</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

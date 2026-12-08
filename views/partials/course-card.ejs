@@ -1,0 +1,25 @@
+<a class="course-card" href="/courses/<%= course.slug %>">
+  <div class="course-cover cover-<%= course.cover %>">
+    <span class="course-badge"><%= course.category %></span>
+    <span class="course-lessons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+      <%= course.lesson_count %> хичээл
+    </span>
+  </div>
+  <div class="course-body">
+    <div class="course-meta">
+      <span class="pill pill-<%= course.level === 'Эхлэл' ? 'green' : course.level === 'Дунд' ? 'indigo' : 'amber' %>"><%= course.level %></span>
+      <span class="dot-sep">·</span>
+      <span><%= course.hours %> цаг</span>
+    </div>
+    <h3><%= course.title %></h3>
+    <p><%= course.summary %></p>
+    <div class="course-foot">
+      <span class="teacher-line">
+        <span class="avatar avatar-xs" style="--avatar-color: <%= course.teacher_color %>"><%= h.initials(course.teacher_name) %></span>
+        <span><%= course.teacher_name %></span>
+      </span>
+      <span class="price <%= course.price === 0 ? 'price-free' : '' %>"><%= h.formatPrice(course.price) %></span>
+    </div>
+  </div>
+</a>

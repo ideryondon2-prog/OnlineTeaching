@@ -1,0 +1,110 @@
+<%- include('partials/header', { bodyClass: 'learn-body' }) %>
+
+<section class="learn-page">
+  <div class="container">
+    <div class="learn-bar">
+      <a class="back-link" href="/dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Миний сургалт
+      </a>
+      <div class="learn-bar-info">
+        <strong><%= course.title %></strong>
+        <span><%= course.teacher_name %></span>
+      </div>
+      <div class="learn-bar-progress">
+        <div class="progress"><span id="course-progress" style="width: <%= percent %>%"></span></div>
+        <span class="learn-progress-label" id="course-progress-label"><%= completedCount %>/<%= total %> хичээл</span>
+      </div>
+    </div>
+
+    <div class="learn-grid">
+      <aside class="learn-sidebar">
+        <div class="learn-sidebar-head">
+          <h2>Хичээлүүд</h2>
+          <span class="pill"><%= lessons.length %></span>
+        </div>
+        <ol class="lesson-list">
+          <% lessons.forEach((item, i) => { %>
+            <li>
+              <a class="lesson-nav <%= item.id === lesson.id ? 'active' : '' %> <%= item.completed ? 'done' : '' %>"
+                 href="/learn/<%= course.slug %>/lessons/<%= item.id %>"
+                 data-lesson-nav="<%= item.id %>">
+                <span class="lesson-nav-mark">
+                  <span class="mark-num"><%= i + 1 %></span>
+                  <svg class="mark-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                </span>
+                <span class="lesson-nav-body">
+                  <strong><%= item.title %></strong>
+                  <small><%= item.duration_min %> мин</small>
+                </span>
+              </a>
+            </li>
+          <% }) %>
+        </ol>
+
+        <% if (grade) { %>
+          <div class="lesson-side-grade">
+            <span class="eyebrow">Миний дүн</span>
+            <div class="lesson-side-grade-row">
+              <strong><%= grade.score %></strong>
+              <span>/ 100</span>
+            </div>
+            <% if (grade.feedback) { %><p><%= grade.feedback %></p><% } %>
+          </div>
+        <% } %>
+      </aside>
+
+      <article class="lesson-panel">
+        <header class="lesson-head">
+          <div class="lesson-head-top">
+            <span class="eyebrow">Хичээл <%= index + 1 %></span>
+            <span class="lesson-duration-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <%= lesson.duration_min %> мин
+            </span>
+          </div>
+          <h1><%= lesson.title %></h1>
+          <% if (lesson.summary) { %><p class="lesson-summary"><%= lesson.summary %></p><% } %>
+        </header>
+
+        <div class="prose lesson-content">
+          <%- h.renderContent(lesson.content) %>
+        </div>
+
+        <footer class="lesson-foot">
+          <form method="post"
+                action="/learn/<%= course.slug %>/lessons/<%= lesson.id %>/complete"
+                class="js-complete"
+                data-lesson-id="<%= lesson.id %>"
+                data-total="<%= total %>">
+            <button class="btn <%= lesson.completed ? 'btn-soft' : 'btn-primary' %>" type="submit" id="complete-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              <span><%= lesson.completed ? 'Дууссан төлөвөөс буцаах' : 'Хичээлийг дуусгасан' %></span>
+            </button>
+          </form>
+
+          <div class="lesson-pager">
+            <% if (prev) { %>
+              <a class="btn btn-outline btn-sm" href="/learn/<%= course.slug %>/lessons/<%= prev.id %>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                Өмнөх
+              </a>
+            <% } else { %>
+              <span class="btn btn-outline btn-sm is-disabled">Өмнөх</span>
+            <% } %>
+            <% if (next) { %>
+              <a class="btn btn-outline btn-sm" href="/learn/<%= course.slug %>/lessons/<%= next.id %>">
+                Дараах
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </a>
+            <% } else { %>
+              <a class="btn btn-soft btn-sm" href="/grades">Дүнгээ харах</a>
+            <% } %>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

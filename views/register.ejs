@@ -1,0 +1,66 @@
+<%- include('partials/header', { bodyClass: 'auth-body' }) %>
+
+<section class="auth-section">
+  <div class="container auth-grid">
+    <div class="auth-aside">
+      <span class="eyebrow">Билиг платформ</span>
+      <h1>Өөрийн үүргээ сонгоод эхэл</h1>
+      <p>Сурагч багшаа сонгож суралцана. Багш сургалт үүсгэж, сурагчдын явц, дүнг удирдана.</p>
+      <ul class="auth-points">
+        <li><span class="auth-point-icon">✓</span> Сурагч: сургалт сонгож, явц, дүнгээ хянах</li>
+        <li><span class="auth-point-icon">✓</span> Багш: хичээл нэмж, сурагчдад дүн оруулах</li>
+        <li><span class="auth-point-icon">✓</span> Нэг бүртгэлээр бүх боломжид нэвтрэх</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <h2>Бүртгүүлэх</h2>
+      <p class="auth-sub">Үнэгүй бүртгүүлээд суралцаж эхэл.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <form method="post" action="/register" class="stack">
+        <div class="role-toggle" role="radiogroup" aria-label="Үүрэг">
+          <label class="role-option">
+            <input type="radio" name="role" value="student" <%= values.role === 'student' ? 'checked' : '' %>>
+            <span class="role-option-body">
+              <strong>Сурагч</strong>
+              <small>Сургалтад суралцах</small>
+            </span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="teacher" <%= values.role === 'teacher' ? 'checked' : '' %>>
+            <span class="role-option-body">
+              <strong>Багш</strong>
+              <small>Сургалт үүсгэх</small>
+            </span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Нэр</span>
+          <input type="text" name="name" value="<%= values.name %>" required minlength="2" maxlength="80" autocomplete="name" placeholder="Овог, нэр">
+        </label>
+        <label class="field">
+          <span>И-мэйл</span>
+          <input type="email" name="email" value="<%= values.email %>" required autocomplete="email" placeholder="ta@example.mn">
+        </label>
+        <label class="field">
+          <span>Нууц үг</span>
+          <input type="password" name="password" required minlength="6" autocomplete="new-password" placeholder="Хамгийн багадаа 6 тэмдэгт">
+        </label>
+
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Бүртгүүлэх</button>
+      </form>
+
+      <p class="auth-switch">Бүртгэлтэй юу? <a href="/login">Нэвтрэх</a></p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb breadcrumb-dark" aria-label="Байршил">
+      <a href="/teachers">Багш нар</a>
+      <span aria-hidden="true">/</span>
+      <span><%= teacher.name %></span>
+    </nav>
+    <div class="profile-head">
+      <span class="avatar avatar-xl" style="--avatar-color: <%= teacher.avatar_color %>"><%= h.initials(teacher.name) %></span>
+      <div>
+        <span class="eyebrow">Багш</span>
+        <h1><%= teacher.name %></h1>
+        <p class="page-sub"><%= teacher.title %></p>
+        <div class="teacher-meta">
+          <span><strong><%= courses.length %></strong> сургалт</span>
+          <span><strong><%= teacher.lesson_count %></strong> хичээл</span>
+          <span><strong><%= teacher.student_count %></strong> сурагч</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="profile-about panel">
+      <h2>Танилцуулга</h2>
+      <p><%= teacher.bio %></p>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Сургалтууд</span>
+        <h2><%= teacher.name %>-ийн сургалтууд</h2>
+      </div>
+    </div>
+
+    <% if (courses.length) { %>
+      <div class="course-grid">
+        <% courses.forEach((course) => { %>
+          <%- include('partials/course-card', { course }) %>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <p>Энэ багш одоогоор нийтэлсэн сургалтгүй байна.</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,149 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-compact">
+  <div class="container page-head-row">
+    <div>
+      <span class="eyebrow">Багшийн самбар</span>
+      <h1>Сайн байна уу, <%= user.name %></h1>
+      <p class="page-sub">Сургалт, сурагчдын явц, дүнг нэг дороос удирдаарай.</p>
+    </div>
+    <a class="btn btn-primary" href="/teacher/courses/new">Шинэ сургалт</a>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="stat-grid">
+      <article class="stat-card">
+        <span class="stat-icon icon-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        </span>
+        <div><strong><%= stats.courses %></strong><span>Сургалт (<%= stats.published %> нийтлэгдсэн)</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 15.2c2 .5 3.5 2.3 3.5 4.8"/></svg>
+        </span>
+        <div><strong><%= stats.students %></strong><span>Нийт сурагч</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+        </span>
+        <div><strong><%= stats.averageProgress %>%</strong><span>Дундаж явц</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon icon-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+        </span>
+        <div><strong><%= stats.pendingGrades %></strong><span>Дүн хүлээж буй</span></div>
+      </article>
+    </div>
+
+    <div class="section-head section-head-sm">
+      <div><h2>Миний сургалтууд</h2></div>
+      <span class="muted"><%= stats.lessons %> хичээл нийт</span>
+    </div>
+
+    <% if (courses.length) { %>
+      <div class="manage-grid">
+        <% courses.forEach((course) => { %>
+          <article class="manage-card">
+            <div class="manage-cover cover-<%= course.cover %>">
+              <span class="pill pill-light"><%= course.level %></span>
+              <span class="pill <%= course.published ? 'pill-light' : 'pill-light-muted' %>"><%= course.published ? 'Нийтлэгдсэн' : 'Ноорог' %></span>
+            </div>
+            <div class="manage-body">
+              <h3><a href="/teacher/courses/<%= course.id %>"><%= course.title %></a></h3>
+              <p class="muted"><%= course.lesson_count %> хичээл · <%= h.formatPrice(course.price) %></p>
+
+              <div class="manage-stats">
+                <div><strong><%= course.studentCount %></strong><span>сурагч</span></div>
+                <div><strong><%= course.averageProgress %>%</strong><span>дундаж явц</span></div>
+                <div><strong><%= course.gradedCount %></strong><span>дүн орсон</span></div>
+              </div>
+
+              <div class="progress"><span style="width: <%= course.averageProgress %>%"></span></div>
+
+              <div class="manage-actions">
+                <a class="btn btn-primary btn-sm" href="/teacher/courses/<%= course.id %>">Удирдах</a>
+                <% if (course.pendingGrades) { %>
+                  <a class="btn btn-soft btn-sm" href="/teacher/courses/<%= course.id %>#students">Дүн оруулах (<%= course.pendingGrades %>)</a>
+                <% } else { %>
+                  <a class="btn btn-outline btn-sm" href="/courses/<%= course.slug %>">Харах</a>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 8.5l9 4.5 9-4.5L12 4Z"/><path d="M7 10.7V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.3"/></svg>
+        </span>
+        <h2>Одоогоор сургалт үүсгээгүй байна</h2>
+        <p>Эхний сургалтаа үүсгэж, хичээл нэмээд сурагчдаа хүлээн авч эхлээрэй.</p>
+        <a class="btn btn-primary" href="/teacher/courses/new">Сургалт үүсгэх</a>
+      </div>
+    <% } %>
+
+    <div class="panel" id="recent">
+      <div class="panel-head">
+        <div>
+          <h2>Сүүлд бүртгүүлсэн сурагчид</h2>
+          <p class="muted">Явц, дүнг шалгаад шаардлагатай бол дүн оруулаарай.</p>
+        </div>
+      </div>
+
+      <% if (recentStudents.length) { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Сурагч</th>
+                <th>Сургалт</th>
+                <th>Явц</th>
+                <th>Дүн</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentStudents.forEach((student) => { %>
+                <tr>
+                  <td>
+                    <span class="person-cell">
+                      <span class="avatar avatar-sm" style="--avatar-color: <%= student.avatar_color %>"><%= h.initials(student.name) %></span>
+                      <span><strong><%= student.name %></strong><small><%= student.email %></small></span>
+                    </span>
+                  </td>
+                  <td><%= student.course_title %></td>
+                  <td class="cell-progress">
+                    <div class="progress progress-sm"><span style="width: <%= student.percent %>%"></span></div>
+                    <small><%= student.completed %>/<%= student.total %></small>
+                  </td>
+                  <td>
+                    <% if (student.pending) { %>
+                      <span class="pill pill-amber">Хүлээж байна</span>
+                    <% } else { %>
+                      <span class="score-chip <%= student.score >= 85 ? 'is-high' : '' %>"><%= student.score %></span>
+                    <% } %>
+                  </td>
+                  <td class="cell-action">
+                    <a class="btn btn-outline btn-sm" href="/teacher/courses/<%= student.course_id %>/students/<%= student.student_id %>">
+                      <%= student.pending ? 'Дүн оруулах' : 'Дэлгэрэнгүй' %>
+                    </a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="muted">Сурагч бүртгэгдээгүй байна.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

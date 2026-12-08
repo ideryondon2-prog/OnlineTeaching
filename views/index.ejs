@@ -1,0 +1,146 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Онлайн сургалтын платформ</span>
+      <h1>Мэдлэгээ өсгөж,<br><span class="text-accent">шинэ ур чадвар</span> эзэмшээрэй</h1>
+      <p class="lead">
+        Туршлагатай багш нараас суралцаж, хичээлийн явцаа хянаж, дүнгээ нэг дороос хараарай.
+        Бүртгүүлэхэд хялбар, суралцахад цэвэрхэн.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/courses">Сургалт үзэх</a>
+        <a class="btn btn-soft btn-lg" href="/teachers">Багштай танилцах</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>Сургалт</dt><dd><%= stats.courses %></dd></div>
+        <div><dt>Багш</dt><dd><%= stats.teachers %></dd></div>
+        <div><dt>Хичээл</dt><dd><%= stats.lessons %></dd></div>
+        <div><dt>Сурагч</dt><dd><%= stats.students %></dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-glow"></div>
+      <% if (courses.length) { const featuredCourse = courses[0]; %>
+        <a class="spotlight-course" href="/courses/<%= featuredCourse.slug %>">
+          <div class="spotlight-cover cover-<%= featuredCourse.cover %>">
+            <span class="spotlight-badge"><%= featuredCourse.category %></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 8.5 9-4.5 9 4.5-9 4.5-9-4.5Z"/><path d="M7 10.5v4c0 1.7 2.2 3 5 3s5-1.3 5-3v-4"/>
+            </svg>
+          </div>
+          <div class="spotlight-body">
+            <span class="spotlight-kicker"><%= featuredCourse.category %> <span aria-hidden="true">&middot;</span> <%= featuredCourse.level %></span>
+            <h2><%= featuredCourse.title %></h2>
+            <p class="spotlight-summary"><%= featuredCourse.summary %></p>
+            <div class="spotlight-foot">
+              <span class="teacher-line">
+                <span class="avatar avatar-xs" style="--avatar-color: <%= featuredCourse.teacher_color %>"><%= h.initials(featuredCourse.teacher_name) %></span>
+                <span><%= featuredCourse.teacher_name %></span>
+              </span>
+              <span><%= featuredCourse.lesson_count %> хичээл <span aria-hidden="true">&middot;</span> <%= featuredCourse.hours %> цаг</span>
+            </div>
+          </div>
+        </a>
+      <% } else { %>
+        <div class="spotlight-empty">
+          <span class="eyebrow">Сургалтын каталог</span>
+          <h2>Өөрийн дараагийн хичээлийг эндээс олоорой</h2>
+          <a class="btn btn-primary" href="/courses">Сургалтуудыг үзэх</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Энгийн урсгал</span>
+        <h2>Хэрхэн ажилладаг вэ?</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <article class="step-card">
+        <span class="step-num">01</span>
+        <h3>Сургалтаа сонго</h3>
+        <p>Чиглэл, түвшин, үнээр шүүж өөрт тохирох сургалтыг олоод багштай танилц.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">02</span>
+        <h3>Бүртгүүлж эхэл</h3>
+        <p>Сурагчаар бүртгүүлэн сургалтад нэгдэж, хичээлүүдийг дарааллаар нь үз.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">03</span>
+        <h3>Явц, дүнгээ хар</h3>
+        <p>Хичээл бүрийг дуусгаад явцаа хяна. Багш дүн оруулахад шууд харна.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Сургалтууд</span>
+        <h2>Эхлэхэд бэлэн сургалтууд</h2>
+        <p class="section-sub">Багш бүрийн туршлага, хичээлийн бүтэцтэй танилцаарай.</p>
+      </div>
+      <a class="link-arrow" href="/courses">Бүгдийг үзэх <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="course-grid">
+      <% courses.forEach((course) => { %>
+        <%- include('partials/course-card', { course }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Багш нар</span>
+        <h2>Туршлагатай багш нараас суралц</h2>
+        <p class="section-sub">Багш бүр өөрийн чиглэлээр бодит туршлагатай мэргэжилтэн.</p>
+      </div>
+      <a class="link-arrow" href="/teachers">Бүх багш <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="teacher-grid">
+      <% teachers.forEach((teacher) => { %>
+        <a class="teacher-card" href="/teachers/<%= teacher.id %>">
+          <span class="avatar avatar-lg" style="--avatar-color: <%= teacher.avatar_color %>"><%= h.initials(teacher.name) %></span>
+          <div class="teacher-body">
+            <h3><%= teacher.name %></h3>
+            <p class="teacher-title"><%= teacher.title %></p>
+            <p class="teacher-bio"><%= teacher.bio %></p>
+            <div class="teacher-meta">
+              <span><strong><%= teacher.course_count %></strong> сургалт</span>
+              <span><strong><%= teacher.student_count %></strong> сурагч</span>
+            </div>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Өнөөдрөөс суралцаж эхэл</h2>
+      <p>Сурагч эсвэл багш — аль ч үүргээр бүртгүүлээд платформыг ашиглаарай.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" href="/register">Бүртгүүлэх</a>
+      <a class="btn btn-ghost-light btn-lg" href="/courses">Сургалтууд</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
